@@ -26,3 +26,6 @@ langchain-community==0.3.31
 # the request path app/api.py serves).
 fastapi==0.141.1
 uvicorn==0.52.4
+
+# Demo UI (ui/app.py). Run: python -m streamlit run ui/app.py
+streamlit==1.68.0
