@@ -8,6 +8,27 @@ portfolio project — logged and evaluated end to end; see
 [Limitations](#limitations) for what "production-shaped" does and doesn't
 claim.
 
+## Demo
+
+- **Video walkthrough (about 4 min):** https://youtu.be/USHzijorbtY
+- **Run the UI locally** (after [Setup](#setup); needs `OPENAI_API_KEY` in `.env`):
+
+  ```bash
+  python -m streamlit run ui/app.py
+  ```
+
+The Streamlit UI ([`ui/app.py`](ui/app.py)) has three tabs:
+
+- **Ask**: answer with clause citations, the 3 clauses it was allowed to
+  use, or a refusal when they don't cover the question.
+- **Compare search methods**: one question through dense, hybrid, and
+  hybrid + reranker side by side, with search time for each.
+- **Evaluation**: the frozen 40-question results and the latency trade-off.
+
+It uses the 263-chunk corpus and `gpt-4o-mini` for answers: Groq stopped
+serving the original `qwen/qwen3.6-27b` generator (404 `model_not_found`,
+3 Dec 2026). `gpt-4o-mini` is the generator the v2 evaluation already used.
+
 ## Results
 
 ### Primary experiment — frozen, pre-registered (124 chunks, 3 chapters)
